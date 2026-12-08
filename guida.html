@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genova in sei tappe — guida tascabile</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: clamp(20px, 5vw, 56px);
+    font: 16px/1.6 "Iowan Old Style", Georgia, serif; color: #26221c;
+    background: #f4ecdd;
+  }
+  main { max-width: 720px; margin: 0 auto; }
+  .kicker { font: 600 .72rem/1 "Avenir Next", system-ui, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #8a6a33; margin: 0 0 8px; }
+  h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.05; margin: 0 0 14px; letter-spacing: .01em; }
+  .lead { font-size: 1.06rem; margin: 0 0 22px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 30px; padding: 0; list-style: none; font-family: "Avenir Next", system-ui, sans-serif; font-size: .76rem; }
+  .facts li { border: 1px solid #c8b18a; border-radius: 999px; padding: 4px 11px; background: #fbf6ec; }
+  ol { counter-reset: stop; list-style: none; padding: 0; margin: 0; }
+  ol > li { counter-increment: stop; position: relative; padding: 0 0 22px 46px; border-left: 1px solid #cdb896; margin-left: 15px; }
+  ol > li:last-child { border-left-color: transparent; padding-bottom: 0; }
+  ol > li::before {
+    content: counter(stop); position: absolute; left: -16px; top: -2px; width: 31px; height: 31px;
+    display: grid; place-items: center; border-radius: 50%; background: #f4ecdd; border: 1px solid #a5813f;
+    font: 700 .8rem/1 "Avenir Next", system-ui, sans-serif; color: #7d5f2c;
+  }
+  h2 { font-size: 1.13rem; margin: 0 0 4px; }
+  .where { font-family: "Avenir Next", system-ui, sans-serif; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: #8a6a33; }
+  ol p { margin: 6px 0 0; font-size: .93rem; }
+  .tip { margin: 30px 0 0; padding: 15px 18px; border: 1px dashed #b99b68; background: #fbf6ec; font-size: .9rem; }
+  .tip strong { font-family: "Avenir Next", system-ui, sans-serif; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: #7d5f2c; display: block; margin-bottom: 4px; }
+  footer { margin-top: 34px; border-top: 1px solid #cdb896; padding-top: 12px; font: .72rem/1.5 "Avenir Next", system-ui, sans-serif; color: #6c5c44; }
+  a { color: #7d5f2c; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    ol > li { break-inside: avoid; }
+    .no-print { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">Owner Value · Genova</p>
+  <h1>Genova in sei tappe</h1>
+  <p class="lead">Dal molo vecchio a Piazza Banchi, dove il porto diventa città. Il percorso che hai giocato in 3D, da rifare a piedi con calma: le stesse sei fermate, nell’ordine in cui le incontri.</p>
+  <ul class="facts">
+    <li>300 metri</li>
+    <li>15 minuti di cammino</li>
+    <li>mezz’ora con le soste</li>
+    <li>si parte dal Porto Antico</li>
+  </ul>
+
+  <ol>
+    <li>
+      <h2>Molo vecchio</h2>
+      <span class="where">Calata Falcone e Borsellino</span>
+      <p>Il cuore del porto, il più grande d’Italia. Guarda le banchine: qui scaricavano cotone, carbone e caffè. La calata è intitolata a Falcone e Borsellino dal 1992.</p>
+    </li>
+    <li>
+      <h2>Il Bigo</h2>
+      <span class="where">Porto Antico, verso ovest</span>
+      <p>L’ascensore di Renzo Piano, quaranta metri di braccio d’acciaio per i cinquecento anni della scoperta dell’America. Se è aperto, sali: da lassù si vede tutta la città vecchia.</p>
+    </li>
+    <li>
+      <h2>Palazzo San Giorgio</h2>
+      <span class="where">Via della Mercanzia</span>
+      <p>La casa delle Compere, la banca che prestava denaro ai re. Nel 1298 ci fu rinchiuso Marco Polo: qui dettò il racconto dei suoi viaggi.</p>
+    </li>
+    <li>
+      <h2>Piazza Caricamento</h2>
+      <span class="where">Tra il porto e i caruggi</span>
+      <p>Il confine tra mare e città: le navi ormeggiavano qui, i facchini portavano le merci a spalla. Oggi sotto il porticato c’è il mercato coperto.</p>
+    </li>
+    <li>
+      <h2>Sottoripa</h2>
+      <span class="where">Via al Ponte Reale</span>
+      <p>I portici più antichi d’Italia, dodicesimo secolo: riparo per mercanti e merci. Fermati a una bottega per una fetta di focaccia o un cartoccio di farinata.</p>
+    </li>
+    <li>
+      <h2>Piazza Banchi</h2>
+      <span class="where">Loggia dei Mercanti · San Pietro in Banchi</span>
+      <p>La piazza del denaro, dove nascevano le lettere di cambio. La chiesa di San Pietro sta in alto perché sotto le sue arcate c’erano le botteghe che la pagarono.</p>
+    </li>
+  </ol>
+
+  <p class="tip"><strong>Prima di partire</strong>Scarpe comode: i caruggi sono lastricati e in salita. La mattina è il momento migliore per la focaccia appena sfornata; San Pietro in Banchi apre soprattutto la mattina.</p>
+
+  <footer>
+    Guida di Owner Value · mappa e ricostruzione 3D da dati © OpenStreetMap contributors (ODbL).
+    <span class="no-print">— <a href="./index.html">torna al gioco</a></span>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171e21">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <title>Genova — Dal molo ai Banchi</title>
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+  </script>
+</head>
+<body>
+  <main class="world" aria-label="Genova in 3D">
+    <canvas id="view" tabindex="0" aria-label="Scena 3D. Muoviti con WASD o con le frecce. Trascina per cambiare visuale."></canvas>
+    <div class="shade" aria-hidden="true"></div>
+    <header class="identity">
+      <h1>GENOVA</h1>
+      <p>Il dispaccio del porto</p>
+    </header>
+    <aside class="minimap" aria-label="Mappa della città">
+      <canvas id="minimap" class="minimap-canvas" width="156" height="156" aria-hidden="true"></canvas>
+      <button id="minimap-hit" class="minimap-hit" type="button" aria-label="Apri la mappa delle tappe"></button>
+      <span class="minimap-caption" aria-hidden="true">Mappa · M</span>
+    </aside>
+    <div class="objective">
+      <span id="direction" class="direction" aria-hidden="true">↑</span>
+      <div>
+        <p id="objective" aria-live="polite">Porta il dispaccio alla Loggia dei Mercanti</p>
+        <span id="place">Porto Antico</span>
+        <span id="mission-note">Alla consegna ricevi la guida per il tuo primo giro a Genova.</span>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="help" class="hud-button" type="button">Comandi</button>
+      <button id="guide" type="button" class="hud-button hud-guide" aria-pressed="false">Segui il percorso</button>
+      <button id="deliver" type="button" class="hud-button hud-guide" hidden>Consegna il dispaccio</button>
+      <button id="restart" type="button" class="hud-button" hidden>Torna al molo</button>
+    </div>
+    <div class="walk-controls" aria-label="Comandi di movimento">
+      <button data-walk="forward" aria-label="Avanti">↑</button>
+      <button data-walk="left" aria-label="Sinistra">←</button>
+      <button data-walk="back" aria-label="Indietro">↓</button>
+      <button data-walk="right" aria-label="Destra">→</button>
+    </div>
+    <p class="keyboard" aria-hidden="true"><kbd>WASD</kbd> Cammina <i></i> <kbd>MAIUSC</kbd> Corri <i></i> <kbd>M</kbd> Mappa <i></i> <kbd>ESC</kbd> Ferma la voce</p>
+    <a class="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors · ODbL</a>
+    <div id="status" role="status" class="status">Ricostruzione del porto…</div>
+    <noscript><div class="status">Attiva JavaScript per esplorare Genova in 3D.</div></noscript>
+  </main>
+
+  <section id="stop-card" class="stop-card" hidden aria-live="polite" aria-labelledby="stop-title">
+    <button id="stop-close" class="stop-close" type="button" aria-label="Chiudi la scheda">×</button>
+    <p id="stop-kicker" class="stop-kicker"></p>
+    <h2 id="stop-title"></h2>
+    <p id="stop-text" class="stop-text"></p>
+    <div class="stop-actions">
+      <button id="stop-listen" class="hud-button hud-guide" type="button" aria-pressed="false">Ascolta la spiegazione</button>
+      <button id="stop-map" class="hud-button" type="button">Apri la mappa</button>
+    </div>
+    <div id="stop-quiz" class="quiz">
+      <p id="quiz-question" class="quiz-question"></p>
+      <div id="quiz-options" class="quiz-options"></div>
+      <p id="quiz-note" class="quiz-note" hidden></p>
+    </div>
+    <p id="stop-progress" class="stop-progress"></p>
+  </section>
+
+  <dialog id="commands" aria-labelledby="commands-title">
+    <form method="dialog">
+      <h2 id="commands-title">Comandi</h2>
+      <dl>
+        <dt>Muoviti</dt><dd>WASD, frecce o tasti sullo schermo.</dd>
+        <dt>Ruota la camera</dt><dd>Trascina con il mouse o con un dito.</dd>
+        <dt>Corri</dt><dd>Tieni premuto Maiusc mentre cammini.</dd>
+        <dt>Mappa</dt><dd>Premi M o tocca la minimappa: scegli una tappa, ascoltala e fatti accompagnare.</dd>
+      </dl>
+      <button class="hud-button" type="submit">Riprendi</button>
+    </form>
+  </dialog>
+
+  <dialog id="map" class="map-dialog" aria-labelledby="map-title">
+    <div class="map-head">
+      <div>
+        <p class="map-kicker">Genova · dal molo ai Banchi</p>
+        <h2 id="map-title">Scegli una tappa</h2>
+      </div>
+      <button id="map-close" class="hud-button" type="button">Chiudi</button>
+    </div>
+    <div class="map-body">
+      <div class="map-frame">
+        <canvas id="map-canvas" aria-label="Mappa del centro storico con le sei tappe numerate"></canvas>
+        <div id="map-markers" class="map-markers"></div>
+      </div>
+      <ol id="map-list" class="map-list" aria-label="Tappe del percorso"></ol>
+    </div>
+    <p class="map-hint">Ascolta l’anteprima, poi scegli dove andare: la guida ti accompagna passo passo.</p>
+  </dialog>
+
+  <dialog id="reward" class="reward" aria-labelledby="reward-title" aria-describedby="reward-text">
+    <form method="dialog">
+      <p class="reward-kicker">Il dispaccio del porto</p>
+      <h2 id="reward-title">Benvenuto a Genova</h2>
+      <p id="reward-text">Dispaccio consegnato. Il tuo regalo è una guida tascabile per ritrovare dal vivo il porto, la piazza dei mercanti e la cattedrale.</p>
+      <div class="reward-actions">
+        <a class="hud-button hud-guide" href="./guida.html" target="_blank" rel="noopener">Apri la guida</a>
+        <button class="hud-button" type="submit">Torna in piazza</button>
+      </div>
+      <p class="reward-credit">Da Owner Value</p>
+    </form>
+  </dialog>
+
+  <audio id="voice" preload="none"></audio>
+
+  <div id="audio-bar" class="audio-bar" hidden>
+    <span class="audio-wave" aria-hidden="true"></span>
+    <span id="audio-title" class="audio-title">Voce guida</span>
+    <button id="audio-stop" class="hud-button audio-stop" type="button">Ferma</button>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
